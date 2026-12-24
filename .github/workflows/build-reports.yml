@@ -10,6 +10,9 @@ on:
     # 9 PM Pacific: 04:00 UTC in daylight time, 05:00 UTC in standard time.
     - cron: '0 4,5 * * *'
   workflow_dispatch:
+concurrency:
+  group: daily-pdf-publishing
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -48,5 +51,12 @@ jobs:
           git add '*.pdf'
           if ! git diff --cached --quiet; then
             git commit -m "Generate daily PDF reports"
-            git push
+            for attempt in 1 2 3 4 5; do
+              if git push; then exit 0; fi
+              echo "Remote changed; rebasing before retry $attempt"
+              git pull --rebase origin main
+              sleep 3
+            done
+            echo "Could not publish PDFs after retries" >&2
+            exit 1
           fi
