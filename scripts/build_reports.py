@@ -26,7 +26,7 @@ for d in days:
     rows=[["Time","Food / drink","Kcal","Protein","Carbs","Fat","Fiber"]]+[[str(x[0]),Paragraph(str(x[1]),styles["BodyText"]),str(x[2])]+[str(v)+"g" if v is not None else "—" for v in (x[3:7] if len(x)>=7 else [None]*4)] for x in d["foods"]]
     addtable(rows,[100,310,55,60,55,55,55])
     elements.extend([Spacer(1,12),Paragraph("Activity",styles["Heading2"])])
-    addtable([["Workout","Tennis","Stretching","Steps","Weight"],[str(d["workout"]),str(d["tennis"]),str(d["stretch"]),str(d["steps"]),str(d["weight"])]],[145,110,155,100,180])
+    addtable([["Workout","Tennis","Stretching","Steps","Weight"],[str(d["workout"]),str(d["tennis"]),str(d["stretch"]),str(d["steps"]) if d["steps"] is not None else "Not recorded",str(d["weight"])]],[145,110,155,100,180])
     elements.extend([Spacer(1,10),Paragraph("Nutrition values are estimates. Totals may differ from individual food entries due to rounding.",styles["Normal"])])
     doc.build(elements)
     print(filename)
